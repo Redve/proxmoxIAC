@@ -1,0 +1,26 @@
+name: Tofu validate jobs
+on:
+  pull_request:
+    paths:
+      - '**.tf'
+      - '**.tfvars'
+  workflow_dispatch:
+
+
+jobs:
+  # Job for checking formatting of pushed tofu files will fail if files are not formatted correctly
+  format:
+    runs-on: k8s
+    container:
+      image: ghcr.io/opentofu/opentofu:minimal
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tofu Format
+        run: |
+          echo "Checking format tofu format"
+          tofu fmt -check -recursive
+          if [ $? -ne 0 ]; then
+            echo "::error::Run 'tofu fmt -recursive' to fix formatting"
+            exit 1
+          fi
