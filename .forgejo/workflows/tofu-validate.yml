@@ -11,16 +11,17 @@ jobs:
   # Job for checking formatting of pushed tofu files will fail if files are not formatted correctly
   format:
     runs-on: k8s
-    container:
-      image: ghcr.io/opentofu/opentofu:minimal
     steps:
       - uses: actions/checkout@v4
+
+      - uses: https://github.com/opentofu/setup-opentofu@v1
+        with:
+          tofu_wrapper: false
 
       - name: Tofu Format
         run: |
           echo "Checking format tofu format"
-          tofu fmt -check -recursive
-          if [ $? -ne 0 ]; then
+          if ! tofu fmt -check -recursive; then
             echo "::error::Run 'tofu fmt -recursive' to fix formatting"
             exit 1
           fi
