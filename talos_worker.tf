@@ -11,8 +11,8 @@ resource "proxmox_vm_qemu" "TalosWorker" {
   agent_timeout      = 5
   boot               = "order=virtio0;ide2"
   cpu {
-    cores   = 3
-    sockets = 2
+    cores   = 4
+    sockets = 1
   }
   disks {
     ide {

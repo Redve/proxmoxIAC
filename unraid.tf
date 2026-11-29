@@ -8,7 +8,7 @@ resource "proxmox_vm_qemu" "Unraid" {
   tags               = "nas"
   start_at_node_boot = true
   cpu {
-    cores   = 4
+    cores   = 3
     sockets = 2
   }
   usb {

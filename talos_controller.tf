@@ -12,7 +12,7 @@ resource "proxmox_vm_qemu" "TalosController" {
   boot               = "order=virtio0;ide2"
   cpu {
     cores   = 2
-    sockets = 2
+    sockets = 1
   }
   disks {
     ide {
